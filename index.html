@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataViz AI — Intelligent Data Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+    <!-- Animated Background Grid -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                    <rect x="2" y="14" width="5" height="12" rx="1.5" fill="url(#g1)"/>
+                    <rect x="9" y="8" width="5" height="18" rx="1.5" fill="url(#g2)"/>
+                    <rect x="16" y="4" width="5" height="22" rx="1.5" fill="url(#g3)"/>
+                    <rect x="21" y="10" width="5" height="16" rx="1.5" fill="url(#g4)"/>
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a855f7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+                        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#22c55e"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+                        <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">DataViz<span class="brand-ai">AI</span></span>
+        </div>
+        <div class="nav-agents">
+            <div class="agent-indicator" id="agent1" title="Data Parser">
+                <div class="agent-dot"></div>
+                <span>Parser</span>
+            </div>
+            <div class="agent-indicator" id="agent2" title="Chart Recommender">
+                <div class="agent-dot"></div>
+                <span>Recommender</span>
+            </div>
+            <div class="agent-indicator" id="agent3" title="Insight Generator">
+                <div class="agent-dot"></div>
+                <span>Insights</span>
+            </div>
+            <div class="agent-indicator" id="agent4" title="Visual Builder">
+                <div class="agent-dot"></div>
+                <span>Builder</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Powered by 4 AI Agents — mimo-v2.5-pro</div>
+            <h1 class="hero-title">Transform Raw Data<br>Into <span class="gradient-text">Stunning Visualizations</span></h1>
+            <p class="hero-desc">Paste data or upload CSV, and watch our AI pipeline parse, recommend charts, generate insights, and build beautiful interactive visualizations automatically.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="loadSampleData()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 1z"/></svg>
+                    Load Sample Data
+                </button>
+                <button class="btn btn-ghost" onclick="document.getElementById('csvUpload').click()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+                    Upload CSV
+                </button>
+                <input type="file" id="csvUpload" accept=".csv" hidden>
+            </div>
+        </div>
+        <div class="hero-viz">
+            <div class="mini-chart-container">
+                <div class="mini-bar" style="--h: 60%; --c: var(--purple)"></div>
+                <div class="mini-bar" style="--h: 80%; --c: var(--blue)"></div>
+                <div class="mini-bar" style="--h: 45%; --c: var(--green)"></div>
+                <div class="mini-bar" style="--h: 90%; --c: var(--amber)"></div>
+                <div class="mini-bar" style="--h: 70%; --c: var(--purple)"></div>
+                <div class="mini-bar" style="--h: 55%; --c: var(--blue)"></div>
+                <div class="mini-bar" style="--h: 85%; --c: var(--green)"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Data Input Panel -->
+        <section class="panel data-panel" id="dataPanel">
+            <div class="panel-header">
+                <div class="panel-icon panel-icon-purple">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4zm0 1h12a1 1 0 0 1 1 1v1H3V6a1 1 0 0 1 1-1zm-1 3h14v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/></svg>
+                </div>
+                <h2>Data Input</h2>
+                <div class="panel-badge" id="dataStatus">No data loaded</div>
+            </div>
+            <div class="panel-body">
+                <div class="data-tabs">
+                    <button class="data-tab active" onclick="switchDataTab('paste')">Paste Data</button>
+                    <button class="data-tab" onclick="switchDataTab('upload')">Upload CSV</button>
+                </div>
+                <div id="pasteTab" class="data-tab-content active">
+                    <textarea id="dataInput" placeholder="Paste CSV, JSON, or tab-separated data here...&#10;&#10;Example:&#10;month,revenue,expenses,profit&#10;Jan,45000,32000,13000&#10;Feb,52000,35000,17000&#10;Mar,48000,33000,15000" spellcheck="false"></textarea>
+                </div>
+                <div id="uploadTab" class="data-tab-content">
+                    <div class="upload-zone" id="uploadZone">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M24 32V16m0 0l-8 8m8-8l8 8"/><rect x="6" y="6" width="36" height="36" rx="8"/></svg>
+                        <p>Drop CSV file here or click to browse</p>
+                        <span class="upload-hint">Supports .csv files up to 5MB</span>
+                    </div>
+                    <div id="fileInfo" class="file-info" style="display:none"></div>
+                </div>
+                <button class="btn btn-primary btn-full" id="analyzeBtn" onclick="runPipeline()">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1l2.24 4.54 5.01.73-3.62 3.53.85 4.98L9 12.27l-4.48 2.51.85-4.98L1.75 6.27l5.01-.73L9 1z"/></svg>
+                    Run AI Pipeline
+                </button>
+            </div>
+        </section>
+
+        <!-- Pipeline Visualization -->
+        <section class="panel pipeline-panel" id="pipelinePanel" style="display:none">
+            <div class="panel-header">
+                <div class="panel-icon panel-icon-blue">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/><path d="M10 4a1 1 0 0 0-1 1v5a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L11 9.586V5a1 1 0 0 0-1-1z"/></svg>
+                </div>
+                <h2>AI Pipeline</h2>
+                <div class="panel-badge" id="pipelineStatus">Running...</div>
+            </div>
+            <div class="panel-body">
+                <div class="pipeline-steps" id="pipelineSteps"></div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section" id="chartsSection" style="display:none">
+            <div class="charts-header">
+                <h2>Visualizations</h2>
+                <div class="chart-type-selector" id="chartTypeSelector"></div>
+            </div>
+            <div class="charts-grid" id="chartsGrid"></div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="insights-section" id="insightsSection" style="display:none">
+            <div class="insights-header">
+                <h2>AI-Generated Insights</h2>
+            </div>
+            <div class="insights-grid" id="insightsGrid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>DataViz AI — Built with 4 MiMo v2.5-pro Agents</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
